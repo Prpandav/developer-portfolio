@@ -19,6 +19,11 @@ import {
   Calculator,
   Smartphone,
   FileSpreadsheet,
+  Zap,
+  Shield,
+  Search,
+  Mail,
+  Clock,
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
@@ -196,6 +201,32 @@ function PostmanIcon({ size = 14, className = '' }) {
   );
 }
 
+function PythonIcon({ size = 14, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
+      <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.006 2.753h5.814v.825H3.882S0 5.764 0 11.898c0 6.135 3.393 5.92 3.393 5.92h2.025v-2.834s-.11-3.393 3.336-3.393h5.753v-.862s.374-3.412-2.593-3.412zm-3.08 1.834a.972.972 0 1 1 0 1.944.972.972 0 0 1 0-1.944z" fill="#3776AB"/>
+      <path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.006-2.753h-5.814v-.825h8.138s3.882.47 3.882-5.664c0-6.135-3.393-5.92-3.393-5.92h-2.025v2.834s.11 3.393-3.336 3.393H9.493v.862s-.374 3.412 2.593 3.412zm3.08-1.834a.972.972 0 1 1 0-1.944.972.972 0 0 1 0 1.944z" fill="#FFD438"/>
+    </svg>
+  );
+}
+
+function FastAPIIcon({ size = 14, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <circle cx="12" cy="12" r="11" fill="#009688" />
+      <path d="M12 4l-4 7h3.5l-1.5 9 6-10h-4l2-6h-2z" fill="#fff" />
+    </svg>
+  );
+}
+
+function DockerIcon({ size = 14, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="#2496ED">
+      <path d="M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.186.185.186zm0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.186.185.186zm-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.888c0 .102.083.186.185.186zm-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.888c0 .102.084.186.186.186zm5.893 2.715h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.186.186 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.185-.186H5.136a.186.186 0 0 0-.186.185v1.888c0 .102.084.185.186.185m-2.928 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.185-.186H2.208a.186.186 0 0 0-.186.185v1.888c0 .102.084.185.186.185M23.77 11.23c-.265-.18-.813-.243-1.3-.122-.16-.367-.394-.693-.69-.96-.465-.42-1.07-.638-1.748-.638l-.348.005a3.9 3.9 0 0 0-3.35-1.928c-.06 0-.12.003-.18.007-.035-.002-.07-.007-.105-.007H1.272a.637.637 0 0 0-.636.636v8.435c0 3.328 2.709 6.037 6.037 6.037h9.096c4.27 0 7.747-3.407 7.99-7.65.01-.157.01-.315 0-.473a4.34 4.34 0 0 0 .011-.979" />
+    </svg>
+  );
+}
+
 /**
  * Intelligent icon resolver based on tech name
  */
@@ -215,19 +246,27 @@ export function getTechIcon(techName, size = 13) {
   if (norm.includes('css')) return <Layers size={size} className="text-sky-400 shrink-0" />;
 
   // Backend & APIs
+  if (norm.includes('fastapi')) return <FastAPIIcon size={size} />;
+  if (norm.includes('python')) return <PythonIcon size={size} />;
   if (norm.includes('node')) return <NodeIcon size={size} />;
   if (norm.includes('prisma')) return <PrismaIcon size={size} />;
   if (norm.includes('express')) return <Server size={size} className="text-slate-300 shrink-0" />;
   if (norm.includes('rest') || norm.includes('api')) return <Cpu size={size} className="text-amber-400 shrink-0" />;
-  if (norm.includes('axios')) return <Globe size={size} className="text-blue-400 shrink-0" />;
+  if (norm.includes('axios') || norm.includes('httpx')) return <Globe size={size} className="text-blue-400 shrink-0" />;
+  if (norm.includes('async') || norm.includes('uvicorn') || norm.includes('worker')) return <Zap size={size} className="text-amber-400 shrink-0" />;
 
   // Databases & Storage
   if (norm.includes('mongo')) return <MongoIcon size={size} />;
-  if (norm.includes('postgres')) return <PostgresIcon size={size} />;
+  if (norm.includes('postgres') || norm.includes('neon') || norm.includes('asyncpg')) return <PostgresIcon size={size} />;
   if (norm.includes('sqlite')) return <SQLiteIcon size={size} />;
+  if (norm.includes('alchemy') || norm.includes('alembic')) return <Database size={size} className="text-red-400 shrink-0" />;
   if (norm.includes('sql') || norm.includes('database')) {
     return <Database size={size} className="text-emerald-400 shrink-0" />;
   }
+
+  // Scraping, Parsing & Queues
+  if (norm.includes('soup') || norm.includes('scrape') || norm.includes('scraper')) return <Search size={size} className="text-teal-400 shrink-0" />;
+  if (norm.includes('scheduler') || norm.includes('cache') || norm.includes('ttl') || norm.includes('slowapi')) return <Clock size={size} className="text-cyan-400 shrink-0" />;
 
   // Real-time, Streaming & Networking
   if (norm.includes('socket')) return <SocketIcon size={size} className="text-white shrink-0" />;
@@ -255,15 +294,20 @@ export function getTechIcon(techName, size = 13) {
   // Integrations & Social
   if (norm.includes('whatsapp') || norm.includes('phone')) return <WhatsAppIcon size={size} />;
   if (norm.includes('youtube')) return <YouTubeIcon size={size} />;
+  if (norm.includes('smtp') || norm.includes('brevo') || norm.includes('mail')) return <Mail size={size} className="text-sky-400 shrink-0" />;
 
   // Security & Auth
-  if (norm.includes('jwt') || norm.includes('auth') || norm.includes('session') || norm.includes('interceptor') || norm.includes('rate-limit') || norm.includes('helmet')) {
+  if (norm.includes('crypto') || norm.includes('fernet') || norm.includes('aes') || norm.includes('pydantic')) {
+    return <Shield size={size} className="text-emerald-400 shrink-0" />;
+  }
+  if (norm.includes('jwt') || norm.includes('auth') || norm.includes('session') || norm.includes('interceptor') || norm.includes('rate-limit') || norm.includes('helmet') || norm.includes('oauth') || norm.includes('identity') || norm.includes('gis')) {
     return <Lock size={size} className="text-amber-400 shrink-0" />;
   }
 
   // DevOps & Cloud
+  if (norm.includes('docker')) return <DockerIcon size={size} />;
   if (norm.includes('vercel')) return <VercelIcon size={size} className="text-white shrink-0" />;
-  if (norm.includes('render')) return <Cloud size={size} className="text-emerald-400 shrink-0" />;
+  if (norm.includes('render') || norm.includes('neon cloud')) return <Cloud size={size} className="text-emerald-400 shrink-0" />;
   if (norm === 'git') return <GitIcon size={size} />;
   if (norm.includes('github')) return <GithubIcon size={size} className="text-white shrink-0" />;
   if (norm.includes('postman')) return <PostmanIcon size={size} />;

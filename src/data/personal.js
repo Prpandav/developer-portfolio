@@ -29,7 +29,7 @@ export const personalInfo = {
     linkedin: "https://www.linkedin.com/in/prasiddh-pandav",
     leetcode: "https://leetcode.com/u/prpandav/",
     resumeUrl:
-      "https://drive.google.com/file/d/1if-aF9dVbjkk6ku8sqZ9tNYi56gKcNYz/view?usp=sharing",
+      "https://drive.google.com/file/d/1NijstduNz5Rp7v2frHrz6y2irBjhrMBw/view?usp=sharing",
     location: "Surat, Gujarat, India",
   },
 
@@ -38,34 +38,37 @@ export const personalInfo = {
     backend: {
       title: "Backend & Systems",
       description:
-        "Server-side architecture, real-time networking, delta sync, and API design.",
+        "Server-side architecture, async workers, real-time networking, and API design.",
       items: [
-        "Node.js",
-        "Express.js",
+        "FastAPI & Python 3.11",
+        "Node.js & Express.js",
+        "SQLAlchemy AsyncIO",
         "TypeScript",
         "REST APIs",
         "JWT Authentication",
         "WebSockets (Socket.IO)",
         "WebRTC & Mediasoup SFU",
-        "Delta Batch Sync Engines",
+        "Async Worker Pipelines",
       ],
     },
     databases: {
       title: "Databases & Storage",
-      description: "Data modeling, relationships, offline persistence, and ORMs.",
+      description:
+        "Data modeling, relationships, offline persistence, and ORMs.",
       items: [
-        "PostgreSQL",
+        "PostgreSQL (Neon Serverless)",
         "SQLite (WAL Mode)",
         "MongoDB",
         "Prisma ORM",
+        "SQLAlchemy & Alembic",
         "Mongoose ODM",
         "SQL Schema Design",
-        "Data Validation",
       ],
     },
     frontend: {
       title: "Frontend & Mobile",
-      description: "Modern component-driven interfaces, Next.js, and mobile clients.",
+      description:
+        "Modern component-driven interfaces, Next.js, and mobile clients.",
       items: [
         "React",
         "Next.js (App Router)",
@@ -78,13 +81,15 @@ export const personalInfo = {
     },
     development: {
       title: "Development & Tooling",
-      description: "Engineering workflows, version control, monorepos, and environments.",
+      description:
+        "Engineering workflows, version control, monorepos, and environments.",
       items: [
         "Git & GitHub",
         "npm Workspaces Monorepo",
         "GitHub Actions / CI",
         "Postman (API Testing)",
         "Vite & Next Build Tooling",
+        "Docker & Containerization",
         "Linux & Cloud Deployment (Vercel, Render)",
       ],
     },

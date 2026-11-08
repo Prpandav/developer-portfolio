@@ -685,6 +685,182 @@ export const projects = [
       ],
     },
   },
+  {
+    id: "trackipo",
+    slug: "trackipo",
+    title: "TrackIPO",
+    category: "Full-Stack System / Async Data Pipeline",
+    featured: true,
+    tagline:
+      "Automated multi-PAN IPO allotment engine and live market intelligence pipeline powered by FastAPI, Neon PostgreSQL, and React.",
+
+    shortDescription:
+      "Automates repetitive Indian IPO allotment verification across multiple family demat accounts with single-click asynchronous sweeps. Integrates an AES-encrypted credential vault, resilient scraping adapters for India's major registrars, and real-time grey market premium (GMP) telemetry with fuzzy entity matching.",
+
+    description:
+      "TrackIPO is built as a decoupled, multi-tenant system designed to eliminate manual query friction during high-concurrency IPO allotment events. The client layer is a responsive, borderless React SPA with hardware-accelerated animations and reactive authentication. The backend is powered by FastAPI and SQLAlchemy AsyncIO running on Neon Serverless PostgreSQL. When an allotment sweep is triggered, an asynchronous worker pool decouples long-running registrar network requests from the HTTP request-response cycle, executing polite multi-PAN sweeps with rate-limit protection, state reconciliation, and transactional email notifications via asynchronous SMTP.",
+
+    status: "Production / Open Source",
+    image: "/projects/trackipo.png",
+
+    links: {
+      live: "https://track-ipo.vercel.app/",
+      github: "https://github.com/Prpandav/TrackIPO",
+      api: "https://trackipo-api.onrender.com/health",
+    },
+
+    technologies: [
+      "FastAPI",
+      "React 18",
+      "Neon PostgreSQL",
+      "SQLAlchemy 2.0 (AsyncIO)",
+      "Tailwind CSS",
+      "HTTPX (Async)",
+      "BeautifulSoup4",
+      "APScheduler",
+      "Cryptography (Fernet AES)",
+      "Pydantic v2",
+      "Alembic",
+      "Google Identity Services",
+    ],
+
+    techCategories: {
+      frontend: [
+        "React 18",
+        "Vite",
+        "Tailwind CSS",
+        "Lucide React",
+        "HTML5 Canvas API",
+        "Google Identity Services (GIS)",
+      ],
+      backend: [
+        "Python 3.11",
+        "FastAPI",
+        "Uvicorn",
+        "SQLAlchemy AsyncIO",
+        "Pydantic v2",
+        "SlowAPI",
+      ],
+      database: [
+        "Neon Serverless PostgreSQL",
+        "Asyncpg",
+        "Alembic Migrations",
+        "In-Memory TTL Cache",
+      ],
+      architecture: [
+        "Asynchronous Worker Pool",
+        "Job State Polling",
+        "Decoupled Scraper Adapters",
+        "Fuzzy String Matching",
+        "Role-Based Access Control (RBAC)",
+      ],
+      integrations: [
+        "Google OAuth 2.0 One-Tap",
+        "Brevo SMTP (aiosmtplib)",
+        "KFintech / Link Intime / Bigshare Scrapers",
+        "InvestorGain Market Feed",
+      ],
+      deployment: [
+        "Vercel",
+        "Render",
+        "Docker",
+        "Neon Cloud",
+      ],
+    },
+
+    highlights: [
+      "Automated Multi-PAN Allotment Verification",
+      "AES-256 Encrypted Credential Vault",
+      "Resilient Registrar Scraper Pipeline",
+      "Non-Blocking Asynchronous Job Engine",
+    ],
+
+    architecturePills: [
+      { label: "Frontend Layer", value: "React 18 / Tailwind CSS" },
+      { label: "Backend Engine", value: "FastAPI / Python 3.11" },
+      { label: "Persistence & Vault", value: "Neon PostgreSQL / Fernet AES" },
+      { label: "Execution Protocol", value: "Async Workers / REST Polling" },
+    ],
+
+    architectureFlow: [
+      {
+        phase: "Phase 01: Client Interaction & Vault Authentication",
+        title: "Credential Vault & Job Dispatch",
+        description:
+          "The authenticated user selects an IPO and links target family members stored in the AES-encrypted vault. Initiating a verification sweep dispatches a non-blocking POST request to the API, which validates the session JWT, provisions a database-backed CheckJob record, enqueues an asynchronous task, and immediately returns a Job ID for client-side status polling.",
+      },
+      {
+        phase: "Phase 02: Asynchronous Execution & Scraper Pipeline",
+        title: "Decoupled Scraper Ingestion & Pacing",
+        description:
+          "FastAPI background workers invoke registrar-specific scraper adapters (KFintech, Link Intime, Bigshare). Each encrypted PAN is decrypted in-memory, dispatched with registrar-specific HTTP form payloads and headers, throttled by polite inter-request sleep intervals (2s) to bypass IP rate limits, and parsed via lxml and regular expressions.",
+      },
+      {
+        phase: "Phase 03: State Persistence, UI Reconciliation & Alerts",
+        title: "Atomic Reconciliation & Telemetry Delivery",
+        description:
+          "Allotment outcomes (status, allotted shares, lot counts) are atomically updated in Neon PostgreSQL. The client polls the job endpoint to render real-time progress indicators, triggering 60 FPS canvas celebration confetti upon allotment confirmation and firing background transactional email summaries via aiosmtplib.",
+      },
+    ],
+
+    keyFeatures: [
+      {
+        title: "1-Click Multi-PAN Allotment Sweep",
+        description:
+          "Executes batch allotment checks across all linked family PANs via asynchronous background tasks. The job state machine transitions cleanly through pending, running, completed, and failed states, enabling progress bar polling while completely eliminating HTTP timeout risks.",
+      },
+      {
+        title: "Cryptographic Family PAN Vault",
+        description:
+          "Secures Permanent Account Numbers at rest using Fernet authenticated symmetric encryption (AES-128-CBC with HMAC-SHA256). Masked identifiers (XXXXX1234F) are stored separately for zero-exposure UI rendering, ensuring plaintext decryption occurs strictly in-memory during active scraper execution.",
+      },
+      {
+        title: "Resilient Multi-Registrar Scraping Engine",
+        description:
+          "Features modular scraper adapters tailored to each registrar's distinct architecture (ASP.NET postback forms, REST microservices, raw HTML tables). Includes automated Cloudflare email-protection tag cleansing, double-unescaped HTML entity decoding, and fallback direct-link generation.",
+      },
+      {
+        title: "Live GMP & Market Intelligence Pipeline",
+        description:
+          "Scrapes real-time Grey Market Premiums, estimated listing prices, and subscription metrics with an in-memory 30-minute TTL cache. Employs regex normalizers and bidirectional fuzzy substring matching to resolve ticker naming discrepancies between exchange catalogs and financial trackers.",
+      },
+    ],
+
+    caseStudy: {
+      problem:
+        "During Indian IPO allotment releases, retail investors applying across multiple family member accounts face severe friction. Registrars (KFintech, Link Intime, Bigshare) deploy disparate, server-rendered forms plagued by high traffic congestion, repeated manual captcha verification, and strict rate limits. Manually checking 5 to 10 family PANs across unstandardized portals is tedious, error-prone, and frequently results in timed-out requests.",
+
+      solution:
+        "Architected an automated, event-driven web platform that abstracts registrar complexity behind a unified REST API and async worker pipeline. By pairing an AES-encrypted credential vault with modular scraper adapters, intelligent pacing, and a reactive polling interface, users verify their entire family's allotment status with a single click while market intelligence feeds track live listing upside.",
+
+      architectureOverview:
+        "The application follows a decoupled three-tier architecture: a client-side SPA (React 18, Vite, Tailwind CSS) deployed on Vercel delivering a native, borderless mobile interface; an asynchronous ASGI backend (FastAPI, Uvicorn) hosted on Render handling auth, rate-limiting, and background workers; and a serverless PostgreSQL database (Neon) accessed via SQLAlchemy 2.0 with asyncpg. Secure transport is enforced using Bearer JWTs, TLS, and application-level encryption.",
+
+      challenges: [
+        {
+          title: "Registrar Rate Limiting & Fragile Scraper APIs",
+          problem:
+            "Registrars implement unannounced DOM mutations, erratic connection dropouts, and aggressive IP rate-limiting during peak allotment release hours.",
+          solution:
+            "Engineered modular scraper adapters with isolated error boundaries, realistic header/User-Agent rotation, 2-second polite inter-request pacing, and a graceful fallback mechanism that flags unresolvable entries as 'manual_required' with pre-filled registrar deep-links.",
+        },
+        {
+          title: "Sensitive Financial Identifier Storage at Rest",
+          problem:
+            "Persisting raw Permanent Account Numbers (PANs) introduces substantial data privacy liability and regulatory exposure in the event of database exfiltration.",
+          solution:
+            "Implemented application-level authenticated encryption using Python's cryptography Fernet cipher. The database stores only base64 ciphertexts alongside unindexed last-4 characters for masked UI views, keeping symmetric keys restricted to server environment memory.",
+        },
+        {
+          title: "Fuzzy Entity Resolution Across Divergent Market Trackers",
+          problem:
+            "Registrars, stock exchanges, and grey market feeds identify identical companies using divergent naming conventions (e.g., 'Swiggy Limited', 'Swiggy Ltd IPO', 'Swiggy Limited [email protected]').",
+          solution:
+            "Built a deterministic string normalization pipeline that strips Cloudflare obfuscation tags, corporate entity suffixes (Ltd, Pvt, Industries), and special characters, combined with an exact-to-substring bidirectional matcher to consistently bind live GMP telemetry to master IPO records.",
+        },
+      ],
+    },
+  },
 ];
 
 /**
