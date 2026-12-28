@@ -29,7 +29,7 @@ export const personalInfo = {
     linkedin: "https://www.linkedin.com/in/prasiddh-pandav",
     leetcode: "https://leetcode.com/u/prpandav/",
     resumeUrl:
-      "https://drive.google.com/file/d/1NijstduNz5Rp7v2frHrz6y2irBjhrMBw/view?usp=sharing",
+      "https://drive.google.com/file/d/1UZPERCefs4C4Lbdbd-RjCHu3_rN5dmid/view?usp=sharing",
     location: "Surat, Gujarat, India",
   },
 
